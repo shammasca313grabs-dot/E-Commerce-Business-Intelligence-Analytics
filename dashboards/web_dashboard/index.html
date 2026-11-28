@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>E-Commerce Business Intelligence & Customer Analytics</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .tab-btn.active {
+      background-color: var(--primary, #2563eb);
+      color: var(--primary-foreground, #ffffff);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background,#0f172a)] text-[var(--foreground,#f8fafc)] antialiased p-6 min-h-screen">
+  <div class="max-w-7xl mx-auto space-y-6">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-center justify-between pb-5 border-b border-[var(--border,#334155)] gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+            Production BI Suite
+          </span>
+          <span class="text-xs text-[var(--muted-foreground,#94a3b8)]">Operating Horizon: 2024 – 2025</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-[var(--foreground,#f8fafc)] mt-1">
+          E-Commerce Business Intelligence & Customer Analytics
+        </h1>
+        <p class="text-sm text-[var(--muted-foreground,#94a3b8)]">
+          Author: Muhammed Shammas • End-to-End Analytics Pipeline (Python, PostgreSQL, Power BI)
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="text-right">
+          <div class="text-xs text-[var(--muted-foreground,#94a3b8)]">Realized Net Revenue</div>
+          <div class="text-xl font-bold text-blue-400">$11,108,616.50</div>
+        </div>
+        <div class="h-8 w-px bg-[var(--border,#334155)]"></div>
+        <div class="text-right">
+          <div class="text-xs text-[var(--muted-foreground,#94a3b8)]">Blended Gross Margin</div>
+          <div class="text-xl font-bold text-emerald-400">31.80%</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex flex-wrap gap-2 border-b border-[var(--border,#334155)] pb-3">
+      <button onclick="switchTab('tab-exec')" id="btn-tab-exec" class="tab-btn active px-4 py-2 rounded-lg text-xs md:text-sm font-medium transition-all bg-[var(--card,#1e293b)] text-[var(--foreground,#f8fafc)] border border-[var(--border,#334155)] hover:border-blue-500">
+        📊 Executive KPI Overview
+      </button>
+      <button onclick="switchTab('tab-rfm')" id="btn-tab-rfm" class="tab-btn px-4 py-2 rounded-lg text-xs md:text-sm font-medium transition-all bg-[var(--card,#1e293b)] text-[var(--muted-foreground,#94a3b8)] border border-[var(--border,#334155)] hover:border-blue-500">
+        🎯 RFM Customer Segmentation
+      </button>
+      <button onclick="switchTab('tab-cohort')" id="btn-tab-cohort" class="tab-btn px-4 py-2 rounded-lg text-xs md:text-sm font-medium transition-all bg-[var(--card,#1e293b)] text-[var(--muted-foreground,#94a3b8)] border border-[var(--border,#334155)] hover:border-blue-500">
+        📈 Cohort Retention & LTV
+      </button>
+      <button onclick="switchTab('tab-category')" id="btn-tab-category" class="tab-btn px-4 py-2 rounded-lg text-xs md:text-sm font-medium transition-all bg-[var(--card,#1e293b)] text-[var(--muted-foreground,#94a3b8)] border border-[var(--border,#334155)] hover:border-blue-500">
+        📦 Product Profitability
+      </button>
+      <button onclick="switchTab('tab-sql')" id="btn-tab-sql" class="tab-btn px-4 py-2 rounded-lg text-xs md:text-sm font-medium transition-all bg-[var(--card,#1e293b)] text-[var(--muted-foreground,#94a3b8)] border border-[var(--border,#334155)] hover:border-blue-500">
+        ⚡ SQL Analytics Studio
+      </button>
+    </nav>
+
+    <!-- TAB 1: EXECUTIVE KPI OVERVIEW -->
+    <div id="tab-exec" class="tab-content space-y-6">
+      <!-- 4 Top Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-[var(--card,#1e293b)] border border-[var(--border,#334155)] rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-semibold text-[var(--muted-foreground,#94a3b8)] uppercase tracking-wider">Total Net Revenue</div>
+          <div class="text-2xl font-bold text-blue-400 mt-1">$11,108,616</div>
+          <div class="flex items-center gap-1.5 mt-2 text-xs text-emerald-400">
+            <span>▲ +21.4% MoM Avg</span>
+            <span class="text-[var(--muted-foreground,#64748b)]">• 24 Mo Operating Horizon</span>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card,#1e293b)] border border-[var(--border,#334155)] rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-semibold text-[var(--muted-foreground,#94a3b8)] uppercase tracking-wider">Total Gross Profit</div>
+          <div class="text-2xl font-bold text-emerald-400 mt-1">$3,533,001</div>
+          <div class="flex items-center gap-1.5 mt-2 text-xs text-emerald-400">
+            <span>31.80% Blended Margin</span>
+            <span class="text-[var(--muted-foreground,#64748b)]">• COGS $7.58M</span>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card,#1e293b)] border border-[var(--border,#334155)] rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-semibold text-[var(--muted-foreground,#94a3b8)] uppercase tracking-wider">Completed Orders</div>
+          <div class="text-2xl font-bold text-amber-400 mt-1">27,431</div>
+          <div class="flex items-center gap-1.5 mt-2 text-xs text-blue-400">
+            <span>AOV: $404.97</span>
+            <span class="text-[var(--muted-foreground,#64748b)]">• 97.97% Fulfillment</span>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card,#1e293b)] border border-[var(--border,#334155)] rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-semibold text-[var(--muted-foreground,#94a3b8)] uppercase tracking-wider">Repeat Buyer Rate</div>
+          <div class="text-2xl font-bold text-purple-400 mt-1">79.45%</div>
+          <div class="flex items-center gap-1.5 mt-2 text-xs text-purple-400">
+            <span>3,491 Repeat Buyers</span>
+            <span class="text-[var(--muted-foreground,#64748b)]">• 4,394 Total Base</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Visual & Pareto -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Monthly Trend Preview Box -->
+        <div class="lg:col-span-2 bg-[var(--card,#1e293b)] border border-[var(--border,#334155)] rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-semibold text-[var(--foreground,#f8fafc)]">Revenue & Gross Profit Scaling (2024 - 2025)</h3>
+              <p class="text-xs text-[var(--muted-foreground,#94a3b8)]">24-month progression highlighting Q4 holiday seasonality spikes</p>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono">Q4 Spikes: Nov-Dec</span>
+          </div>
+          <div class="relative overflow-hidden rounded-lg border border-[var(--border,#334155)]">
+            <img src="./01_executive_kpi_overview.png" alt="Executive KPI Overview" class="w-full h-auto object-cover hover:scale-[1.01] transition-transform">
+          </div>
+        </div>
+
+        <!-- Pareto 80/20 Rule Deciles -->
+        <div class="bg-[var(--card,#1e293b)] border border-[var(--border,#334155)] rounded-xl p-5 space-y-4 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-semibold text-[var(--foreground,#f8fafc)]">Pareto Spend Concentration</h3>
+            <p class="text-xs text-[var(--muted-foreground,#94a3b8)]">Cumulative revenue contribution by customer deciles</p>
+
+            <div class="mt-4 space-y-2.5 text-xs">
+              <div>
+                <div class="flex justify-between text-[var(--foreground,#f8fafc)] mb-1">
+                  <span class="font-medium">Decile 1 (Top 10% Customers)</span>
+                  <span class="font-bold text-blue-400">44.07% ($4.89M)</span>
+                </div>
+                <div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+                  <div class="bg-blue-500 h-full rounded-full" style="width: 44.07%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[var(--foreground,#f8fafc)] mb-1">
+                  <span class="font-medium">Deciles 1 & 2 (Top 20% Customers)</span>
+                  <span class="font-bold text-emerald-400">61.94% ($6.88M)</span>
+                </div>
+                <div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+                  <div class="bg-emerald-500 h-full rounded-full" style="width: 61.94%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[var(--foreground,#f8fafc)] mb-1">
+                  <span class="font-medium">Deciles 1 to 4 (Top 40% Customers)</span>
+                  <span class="font-bold text-amber-400">82.51% ($9.16M)</span>
+                </div>
+                <div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+                  <div class="bg-amber-500 h-full rounded-full" style="width: 82.51%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[var(--foreground,#f8fafc)] mb-1">
+                  <span class="font-medium">Remaining 60% of Customers</span>
+                  <span class="font-bold text-slate-400">17.49% ($1.94M)</span>
+                </div>
+                <div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+                  <div class="bg-slate-500 h-full rounded-full" style="width: 17.49%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 bg-blue-950/40 border border-blue-800/40 rounded-lg text-xs text-blue-200">
+            <span class="font-semibold">Key Takeaway:</span> Retaining a Decile 1 buyer ($11.1K avg spend) is equivalent in revenue to acquiring 25 single-purchase trial shoppers.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: RFM CUSTOMER SEGMENTATION -->
+    <div id="tab-rfm" class="tab-content hidden space-y-6">
+      <div class="bg-[var(--card,#1e293b)] border border-[var(--border,#334155)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-semibold text-[var(--foreground,#f8fafc)]">RFM Customer Segmentation & Targeted Action Matrix</h3>
+            <p class="text-xs text-[var(--muted-foreground,#94a3b8)]">Classified using statistical quintiles across Recency, Frequency, and Monetary spend</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 text-xs rounded bg-red-500/20 text-red-400 border border-red-500/30">
+              🚨 $981,335 Revenue at Risk
+            </span>
+          </div>
+        </div>
+
+        <div class="relative overflow-hidden rounded-lg border border-[var(--border,#334155)]">
+          <img src="./02_rfm_segmentation_dashboard.png" alt="RFM Segmentation" class="w-full h-auto object-cover hover:scale-[1.01] transition-transform">
+        </div>
+
+        <!-- Segment Breakdown Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border,#334155)] text-[var(--muted-foreground,#94a3b8)]">
+                <th class="py-2.5 px-3 font-semibold">Customer Segment</th>
+                <th class="py-2.5 px-3 font-semibold">Customers</th>
+                <th class="py-2.5 px-3 font-semibold">Base Share</th>
+                <th class="py-2.5 px-3 font-semibold">Avg Spend</th>
+                <th class="py-2.5 px-3 font-semibold">Avg Orders</th>
+                <th class="py-2.5 px-3 font-semibold">Total Revenue</th>
+                <th class="py-2.5 px-3 font-semibold">Rev Share</th>
+                <th class="py-2.5 px-3 font-semibold">Strategic Decisioning</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border,#334155)] font-mono">
+              <tr class="hover:bg-slate-800/50">
+                <td class="py-2 px-3 font-sans font-bold text-emerald-400">Champions</td>
+                <td class="py-2 px-3">993</td>
+                <td class="py-2 px-3">22.60%</td>
+                <td class="py-2 px-3">$6,667.62</td>
+                <td class="py-2 px-3">16.07</td>
+                <td class="py-2 px-3 font-bold text-emerald-300">$6,620,946.70</td>
+                <td class="py-2 px-3 font-bold text-emerald-300">59.60%</td>
+                <td class="py-2 px-3 font-sans text-xs text-[var(--muted-foreground,#94a3b8)]">VIP Concierge, early releases, loyalty status (no discount needed)</td>
+              </tr>
+              <tr class="hover:bg-slate-800/50">
+                <td class="py-2 px-3 font-sans font-bold text-blue-400">Loyal Customers</td>
+                <td class="py-2 px-3">799</td>
+                <td class="py-2 px-3">18.18%</td>
+                <td class="py-2 px-3">$2,483.50</td>
+                <td class="py-2 px-3">6.05</td>
+                <td class="py-2 px-3 text-blue-300">$1,984,313.06</td>
+                <td class="py-2 px-3 text-blue-300">17.86%</td>
+                <td class="py-2 px-3 font-sans text-xs text-[var(--muted-foreground,#94a3b8)]">Cross-sell high-margin lines, tiered threshold vouchers ($25 off $150)</td>
+              </tr>
+              <tr class="hover:bg-slate-800/50 bg-red-950/20">
+                <td class="py-2 px-3 font-sans font-bold text-red-400">At-Risk Value Customers</td>
+                <td class="py-2 px-3 text-red-300 font-bold">395</td>
+                <td class="py-2 px-3">8.99%</td>
+                <td class="py-2 px-3">$2,109.70</td>
+                <td class="py-2 px-3">5.24</td>
+                <td class="py-2 px-3 font-bold text-red-300">$833,332.85</td>
+                <td class="py-2 px-3 font-bold text-red-300">7.50%</td>
+                <td class="py-2 px-3 font-sans text-xs text-red-200">Automated win-back sequence with dynamic 15% limited revival voucher</td>
+              </tr>
+              <tr class="hover:bg-slate-800/50 bg-red-950/20">
+                <td class="py-2 px-3 font-sans font-bold text-red-400">Can't Lose Them</td>
+                <td class="py-2 px-3 text-red-300 font-bold">39</td>
+                <td class="py-2 px-3">0.89%</td>
+                <td class="py-2 px-3">$3,794.95</td>
+                <td class="py-2 px-3">6.85</td>
+                <td class="py-2 px-3 font-bold text-red-300">$148,002.86</td>
+                <td class="py-2 px-3 font-bold text-red-300">1.33%</td>
+                <td class="py-2 px-3 font-sans text-xs text-red-200">High-touch direct outreach + $50 instant wallet credit rescue</td>
+              </tr>
+              <tr class="hover:bg-slate-800/50">
+                <td class="py-2 px-3 font-sans font-medium text-amber-400">Needs Attention / Mid-Tier</td>
+                <td class="py-2 px-3">868</td>
+                <td class="py-2 px-3">19.75%</td>
+                <td class="py-2 px-3">$786.41</td>
+                <td class="py-2 px-3">2.79</td>
+                <td class="py-2 px-3">$682,603.54</td>
+                <td class="py-2 px-3">6.14%</td>
+                <td class="py-2 px-3 font-sans text-xs text-[var(--muted-foreground,#94a3b8)]">Personalized category re-discovery newsletters</td>
+              </tr>
+              <tr class="hover:bg-slate-800/50">
+                <td class="py-2 px-3 font-sans font-medium text-cyan-400">Potential Loyalists</td>
+                <td class="py-2 px-3">307</td>
+                <td class="py-2 px-3">6.99%</td>
+                <td class="py-2 px-3">$691.96</td>
+                <td class="py-2 px-3">1.74</td>
+                <td class="py-2 px-3">$212,431.54</td>
+                <td class="py-2 px-3">1.91%</td>
+                <td class="py-2 px-3 font-sans text-xs text-[var(--muted-foreground,#94a3b8)]">14-day post-purchase 10% coupon to trigger habituating 2nd purchase</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: COHORT RETENTION -->
+    <div id="tab-cohort" class="tab-content hidden space-y-6">
+      <div class="bg-[var(--card,#1e293b)] border border-[var(--border,#334155)] rounded-xl p-5 space-y-4">
+        <div>
+          <h3 class="text-base font-semibold text-[var(--foreground,#f8fafc)]">Monthly Acquisition Cohort Retention & Cumulative LTV</h3>
+          <p class="text-xs text-[var(--muted-foreground,#94a3b8)]">Tracking user survival from acquisition month (M0) through Month 12</p>
+        </div>
+
+        <div class="relative overflow-hidden rounded-lg border border-[var(--border,#334155)]">
+          <img src="./03_cohort_retention_heatmap.png" alt="Cohort Retention Heatmap" class="w-full h-auto object-cover hover:scale-[1.01] transition-transform">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="p-4 bg-[var(--background,#0f172a)] border border-[var(--border,#334155)] rounded-lg">
+            <div class="text-xs font-semibold text-[var(--muted-foreground,#94a3b8)] uppercase">Initial Drop-off (M0 -> M1)</div>
+            <div class="text-xl font-bold text-amber-400 mt-1">30.7% Retention</div>
+            <p class="text-xs text-[var(--muted-foreground,#94a3b8)] mt-1">Standard 69.3% filtration of single-order trial shoppers.</p>
+          </div>
+          <div class="p-4 bg-[var(--background,#0f172a)] border border-[var(--border,#334155)] rounded-lg">
+            <div class="text-xs font-semibold text-[var(--muted-foreground,#94a3b8)] uppercase">Steady-State Retention (M2-M12)</div>
+            <div class="text-xl font-bold text-emerald-400 mt-1">30.2% – 33.3%</div>
+            <p class="text-xs text-[var(--muted-foreground,#94a3b8)] mt-1">Remarkable lifetime persistence with virtually zero secondary decay.</p>
+          </div>
+          <div class="p-4 bg-[var(--background,#0f172a)] border border-[var(--border,#334155)] rounded-lg">
+            <div class="text-xs font-semibold text-[var(--muted-foreground,#94a3b8)] uppercase">12-Month LTV Expansion</div>
+            <div class="text-xl font-bold text-blue-400 mt-1">$2,528.13</div>
+            <p class="text-xs text-[var(--muted-foreground,#94a3b8)] mt-1">Customer cumulative spend expands 6.2x from initial basket value ($405).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: PRODUCT PROFITABILITY -->
+    <div id="tab-category" class="tab-content hidden space-y-6">
+      <div class="bg-[var(--card,#1e293b)] border border-[var(--border,#334155)] rounded-xl p-5 space-y-4">
+        <div>
+          <h3 class="text-base font-semibold text-[var(--foreground,#f8fafc)]">Category Profitability & Margin Waterfall</h3>
+          <p class="text-xs text-[var(--muted-foreground,#94a3b8)]">Evaluating the volume vs. margin trade-off across product divisions</p>
+        </div>
+
+        <div class="relative overflow-hidden rounded-lg border border-[var(--border,#334155)]">
+          <img src="./04_product_profitability_matrix.png" alt="Product Profitability Matrix" class="w-full h-auto object-cover hover:scale-[1.01] transition-transform">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 bg-[var(--background,#0f172a)] border border-[var(--border,#334155)] rounded-lg space-y-2">
+            <h4 class="text-sm font-semibold text-blue-400">1. The Electronics Dilemma</h4>
+            <p class="text-xs text-[var(--muted-foreground,#94a3b8)] leading-relaxed">
+              Electronics commands <strong class="text-white">43.63% of net revenue ($4.85M)</strong>, yet yields only <strong class="text-amber-400">19.00% gross margin</strong> ($920.9K profit) due to high procurement COGS.
+            </p>
+          </div>
+          <div class="p-4 bg-[var(--background,#0f172a)] border border-[var(--border,#334155)] rounded-lg space-y-2">
+            <h4 class="text-sm font-semibold text-emerald-400">2. High-Margin Margin Levers</h4>
+            <p class="text-xs text-[var(--muted-foreground,#94a3b8)] leading-relaxed">
+              Apparel & Fashion (<strong class="text-white">51.81% margin</strong>) and Beauty & Personal Care (<strong class="text-white">58.26% margin</strong>) generate <strong class="text-emerald-400">$1.01M in gross profit</strong> on only $1.86M combined revenue. Cross-selling them at checkout will lift blended company margins by 170 bps.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: SQL ANALYTICS STUDIO -->
+    <div id="tab-sql" class="tab-content hidden space-y-6">
+      <div class="bg-[var(--card,#1e293b)] border border-[var(--border,#334155)] rounded-xl p-5 space-y-4">
+        <div>
+          <h3 class="text-base font-semibold text-[var(--foreground,#f8fafc)]">Production SQL & PostgreSQL Analytics Queries</h3>
+          <p class="text-xs text-[var(--muted-foreground,#94a3b8)]">Implemented with CTEs, LAG/LEAD, NTILE(5), and Window Aggregations</p>
+        </div>
+
+        <div class="space-y-4 font-mono text-xs">
+          <!-- Snippet 1 -->
+          <div class="p-4 bg-slate-950 border border-slate-800 rounded-lg overflow-x-auto">
+            <div class="text-[var(--muted-foreground,#64748b)] pb-2 mb-2 border-b border-slate-800 font-sans font-semibold text-blue-400">
+              Query 1: Month-over-Month (MoM) Growth using Window LAG()
+            </div>
+<pre class="text-slate-200"><code>WITH monthly_metrics AS (
+    SELECT 
+        STRFTIME('%Y-%m', order_date) AS order_month,
+        ROUND(SUM(order_net_revenue), 2) AS net_revenue,
+        ROUND(SUM(order_gross_profit), 2) AS gross_profit
+    FROM fact_orders
+    WHERE order_status NOT IN ('Cancelled')
+    GROUP BY 1
+)
+SELECT 
+    order_month,
+    net_revenue,
+    LAG(net_revenue, 1) OVER (ORDER BY order_month) AS prev_month_revenue,
+    ROUND(((net_revenue - LAG(net_revenue, 1) OVER (ORDER BY order_month)) / 
+           NULLIF(LAG(net_revenue, 1) OVER (ORDER BY order_month), 0)) * 100, 2) AS mom_growth_pct,
+    ROUND((gross_profit / NULLIF(net_revenue, 0)) * 100, 2) AS gross_margin_pct
+FROM monthly_metrics;</code></pre>
+          </div>
+
+          <!-- Snippet 2 -->
+          <div class="p-4 bg-slate-950 border border-slate-800 rounded-lg overflow-x-auto">
+            <div class="text-[var(--muted-foreground,#64748b)] pb-2 mb-2 border-b border-slate-800 font-sans font-semibold text-emerald-400">
+              Query 2: Pure SQL RFM Quintile Scoring with NTILE(5)
+            </div>
+<pre class="text-slate-200"><code>WITH customer_rfm AS (
+    SELECT 
+        customer_id,
+        ROUND(JULIANDAY((SELECT MAX(order_date) FROM fact_orders)) - JULIANDAY(MAX(order_date))) AS recency_days,
+        COUNT(DISTINCT order_id) AS order_frequency,
+        SUM(order_net_revenue) AS total_monetary_spend
+    FROM fact_orders
+    WHERE order_status NOT IN ('Cancelled')
+    GROUP BY customer_id
+)
+SELECT 
+    customer_id,
+    NTILE(5) OVER (ORDER BY recency_days DESC) AS r_score,
+    NTILE(5) OVER (ORDER BY order_frequency ASC) AS f_score,
+    NTILE(5) OVER (ORDER BY total_monetary_spend ASC) AS m_score
+FROM customer_rfm;</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+        btn.classList.remove('bg-blue-600', 'text-white');
+        btn.classList.add('text-[var(--muted-foreground,#94a3b8)]');
+      });
+
+      const selectedTab = document.getElementById(tabId);
+      if (selectedTab) selectedTab.classList.remove('hidden');
+
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+        activeBtn.classList.remove('text-[var(--muted-foreground,#94a3b8)]');
+      }
+    }
+  </script>
+</body>
+</html>
