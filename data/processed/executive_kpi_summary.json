@@ -1,0 +1,26 @@
+{
+    "financial_kpis": {
+        "gross_merchandise_value_gmv": 12489702.59,
+        "total_discounts_granted": 1381086.09,
+        "effective_discount_depth_pct": 11.06,
+        "total_net_revenue": 11108616.5,
+        "total_cost_of_goods_sold_cogs": 7575615.57,
+        "total_gross_profit": 3533000.93,
+        "gross_profit_margin_pct": 31.8
+    },
+    "order_kpis": {
+        "total_completed_orders": 27431,
+        "total_units_sold": 63251,
+        "average_order_value_aov": 404.97,
+        "units_per_transaction_upt": 2.31,
+        "return_rate_pct": 3.24
+    },
+    "customer_kpis": {
+        "total_transacting_customers": 4394,
+        "repeat_customers_count": 3491,
+        "single_purchase_customers_count": 903,
+        "repeat_purchase_rate_pct": 79.45,
+        "avg_orders_per_customer": 6.24,
+        "average_historical_clv": 2528.13
+    }
+}

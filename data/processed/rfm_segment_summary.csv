@@ -1,0 +1,10 @@
+customer_segment,total_customers,avg_recency_days,avg_frequency,avg_spend,total_revenue,total_profit,customer_share_pct,revenue_share_pct,blended_margin_pct
+Champions,993,11.4,16.07,6667.62,6620946.7,2088037.01,22.6,59.6,31.54
+Loyal Customers,799,29.7,6.05,2483.5,1984313.06,626047.66,18.18,17.86,31.55
+At-Risk Value Customers,395,95.0,5.24,2109.7,833332.85,275974.89,8.99,7.5,33.12
+Needs Attention / Mid-Tier,868,144.8,2.79,786.41,682603.54,233687.57,19.75,6.14,34.23
+Hibernating / Slipping,485,100.9,1.58,666.92,323456.99,106470.74,11.04,2.91,32.92
+Potential Loyalists,307,15.0,1.74,691.96,212431.54,63131.5,6.99,1.91,29.72
+Lost / Churned,438,335.9,1.0,442.74,193919.08,61540.43,9.97,1.75,31.74
+Can't Lose Them,39,217.3,6.85,3794.95,148002.86,45094.95,0.89,1.33,30.47
+Promising High-Spenders,70,44.0,2.06,1565.86,109609.88,33016.18,1.59,0.99,30.12

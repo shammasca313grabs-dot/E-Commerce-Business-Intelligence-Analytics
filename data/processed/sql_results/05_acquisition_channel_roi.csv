@@ -1,0 +1,7 @@
+acquisition_channel,customers_acquired,total_orders,total_revenue,total_gross_profit,avg_order_value,customer_lifetime_value,gross_margin_pct
+Organic Search,1404,8016,3228606.26,1025171.88,402.77,2299.58,31.75
+Paid Social (Meta/IG),1250,7125,2866892.59,913196.49,402.37,2293.51,31.85
+Google Ads (PMax),1104,5616,2244516.05,708146.35,399.66,2033.08,31.55
+Email Referral,570,3041,1261489.4,400550.86,414.83,2213.14,31.75
+Affiliates,438,2407,996840.49,321357.22,414.14,2275.89,32.24
+Direct Traffic,234,1226,510271.71,164578.13,416.21,2180.65,32.25
