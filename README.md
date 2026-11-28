@@ -8,7 +8,7 @@
 [![Status](https://img.shields.io/badge/Project_Status-Production_Ready-success.svg)]()
 
 > **Project Timeline:** Nov 2025 – Dec 2025  
-> **Author:** Muhammed Shammas | Senior Business Analyst / Analytics Engineer  
+> **Author:** Muhammed Shammas  
 > **Domain:** E-Commerce, Retail Analytics, Growth Engineering, Customer Retention
 
 ---
@@ -254,8 +254,7 @@ jupyter notebook notebooks/
 
 ## 👤 Author & Contact
 
-**Muhammed Shammas**  
-- **Role:** Senior Business Analyst / Analytics Engineer / BI Developer  
+**Muhammed Shammas**   
 - **Email:** [shammasca313grabs@gmail.com](mailto:shammasca313grabs@gmail.com)  
 - **LinkedIn:** [linkedin.com/in/muhammed-shammas](https://linkedin.com)  
 - **GitHub:** [github.com/Muhammed-Shammas](https://github.com)
