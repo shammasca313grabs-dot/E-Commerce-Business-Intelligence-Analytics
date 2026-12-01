@@ -192,9 +192,15 @@ E-commerce/
 │       ├── 03_cohort_retention_heatmap.png
 │       └── 04_product_profitability_matrix.png
 │
-└── reports/
-    ├── Executive_Business_Intelligence_Report.md # Formal 10-page executive summary & findings
-    └── Data_Dictionary.md                  # Column definitions, business rules & types
+├── reports/
+│   ├── Executive_Business_Intelligence_Report.md # Formal 10-page executive summary & findings
+│   └── Data_Dictionary.md                  # Column definitions, business rules & types
+│
+└── skills/
+    └── ecommerce-bi-analytics/             # Portable AI Agent Skill (SKILL.md standard)
+        ├── SKILL.md                        # Agent instructions & frontmatter metadata
+        ├── scripts/analyze_ecommerce.py    # Generalized CLI (Shopify, WooCommerce, Stripe, CSV, SQLite)
+        └── references/                     # Schema mapping guide & SQL/DAX pack
 ```
 
 ---
@@ -235,6 +241,12 @@ python src/render_dashboard_visuals.py
 ### 6. Launch Interactive Jupyter Notebooks
 ```bash
 jupyter notebook notebooks/
+```
+
+### 7. Run as a Portable AI Agent Skill (`SKILL.md`)
+Analyze any external Shopify, WooCommerce, Stripe, or custom order export directly via the generalized CLI in `skills/ecommerce-bi-analytics/`:
+```bash
+python skills/ecommerce-bi-analytics/scripts/analyze_ecommerce.py --input path/to/orders.csv --output-dir ./bi_output
 ```
 
 ---
